@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERO Multi Engineering | Konsultan Teknik Terintegrasi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Aptos Narrow"', 'sans-serif'],
+                        heading: ['"Aptos Narrow"', 'sans-serif'],
+                    },
+                    colors: {
+                        corporate: {
+                            navy: '#0B2046', // Deep corporate blue
+                            blue: '#1A3B7C',
+                            teal: '#149EAA', // Accent matching logo
+                            light: '#EAF5F6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Corporate sharp animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        
+        .bg-hero-pattern {
+            background-image: linear-gradient(rgba(11, 32, 70, 0.8), rgba(11, 32, 70, 0.8)), url('https://images.unsplash.com/photo-1579820010410-c10411aaaa88?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Smooth reveal for sections & modals */
+        .reveal-content {
+            animation: reveal 0.5s ease-out forwards;
+        }
+        @keyframes reveal {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal {
+            animation: revealModal 0.3s ease-out forwards;
+        }
+        @keyframes revealModal {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Sibling Hover Effect for Team and Experience */
+        .hover-sibling-container:hover > .hover-sibling-item {
+            transform: scale(0.95);
+            opacity: 0.5;
+        }
+        .hover-sibling-container > .hover-sibling-item {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .hover-sibling-container > .hover-sibling-item:hover {
+            transform: scale(1.05);
+            opacity: 1;
+            z-index: 20;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #149EAA; /* Corporate Teal */
+        }
+        
+        /* Custom Scrollbar for Modals */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #149EAA; 
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-gray-50 selection:bg-corporate-teal selection:text-white">
+
+    <!-- Top Bar (Corporate Style) -->
+    <div class="hidden lg:block bg-corporate-navy text-gray-300 text-xs py-2 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex space-x-6">
+                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3 h-3 text-corporate-teal"></i> Jl. Brigjen Katamso 40B, Kota Kediri</span>
+                <span class="flex items-center gap-2"><i data-lucide="mail" class="w-3 h-3 text-corporate-teal"></i> aeromultiengineering@gmail.com</span>
+            </div>
+            <div class="flex space-x-4">
+                <span class="flex items-center gap-2 font-medium text-white"><i data-lucide="phone" class="w-3 h-3 text-corporate-teal"></i> +62 812 5967 8274</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 w-full bg-white shadow-md z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Company Name -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="AERO.png" alt="Logo AERO Multi Engineering" class="h-10 w-auto md:h-12">
+                    <span class="font-heading font-bold text-lg md:text-xl text-corporate-navy hidden sm:block">AERO Multi Engineering</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-gray-800 hover:text-corporate-teal font-bold uppercase tracking-wide text-sm transition-colors">Home</a>
+                    <a href="#tentang" class="text-gray-800 hover:text-corporate-teal font-bold uppercase tracking-wide text-sm transition-colors">About Us</a>
+                    <a href="#tim-pengalaman" class="text-gray-800 hover:text-corporate-teal font-bold uppercase tracking-wide text-sm transition-colors">Team & Experience</a>
+                    <a href="#kontak" class="bg-corporate-teal text-white px-6 py-2.5 rounded-sm font-bold uppercase tracking-wide text-sm hover:bg-corporate-blue transition-colors">Contact Us</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-800 hover:text-corporate-teal focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-corporate-navy absolute w-full shadow-xl border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#beranda" class="block px-3 py-3 text-sm uppercase tracking-wide font-bold text-white hover:text-corporate-teal border-b border-white/10">Home</a>
+                <a href="#tentang" class="block px-3 py-3 text-sm uppercase tracking-wide font-bold text-white hover:text-corporate-teal border-b border-white/10">About Us</a>
+                <a href="#tim-pengalaman" class="block px-3 py-3 text-sm uppercase tracking-wide font-bold text-white hover:text-corporate-teal border-b border-white/10">Team & Experience</a>
+                <a href="#kontak" class="block px-3 py-3 mt-4 text-center rounded-sm text-sm uppercase tracking-wide font-bold bg-corporate-teal text-white hover:bg-corporate-light hover:text-corporate-navy">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cover / Hero Section -->
+    <section id="beranda" class="relative bg-hero-pattern min-h-[85vh] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-20">
+            <div class="max-w-4xl text-center md:text-left fade-in-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-corporate-teal/20 border border-corporate-teal/50 text-corporate-light uppercase tracking-wider text-xs font-bold mb-6 rounded-sm">
+                    <span class="w-2 h-2 bg-corporate-teal rounded-full animate-pulse"></span>
+                    Integrated Engineering Solutions
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+                    Membangun Masa Depan Melalui <span class="text-corporate-teal">Sinergi Presisi</span> dan Keberlanjutan.
+                </h1>
+                <p class="text-lg text-gray-300 mb-10 max-w-3xl leading-relaxed">
+                    AERO Multi Engineering adalah firma rekayasa terintegrasi yang meleburkan batas antara ilmu Geomatika, Perencanaan Wilayah, Arsitektur, Teknik Sipil, dan Lingkungan. Kami merancang ruang, membangun peradaban.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#kontak" class="px-8 py-4 bg-corporate-teal text-white font-semibold uppercase tracking-wide text-sm hover:bg-white hover:text-corporate-navy transition-all flex items-center justify-center gap-2 rounded-sm shadow-lg shadow-corporate-teal/30">
+                        Konsultasikan Proyek Anda
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#tentang" class="px-8 py-4 bg-transparent border border-white text-white font-semibold uppercase tracking-wide text-sm hover:bg-white/10 transition-all flex items-center justify-center rounded-sm">
+                        Kenali Lebih Jauh
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Company Profile) -->
+    <section id="tentang" class="py-24 bg-white relative">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gray-50 rounded-bl-full -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 fade-in-up">
+                    <h2 class="text-corporate-teal font-bold tracking-widest uppercase text-sm mb-3">Siapa Kami</h2>
+                    <h3 class="text-3xl md:text-4xl font-heading font-bold text-corporate-navy mb-8 leading-tight">Harmoni dalam Multidisiplin</h3>
+                    
+                    <div class="space-y-6 text-gray-600 leading-relaxed text-justify">
+                        <p>
+                            Di <strong>AERO Multi Engineering</strong>, kami percaya bahwa infrastruktur yang luar biasa tidak lahir dari satu sudut pandang. Kami hadir sebagai ekosistem rekayasa yang komprehensif, memberikan solusi hulu ke hilir untuk setiap tantangan pembangunan.
+                        </p>
+                        <p>
+                            Kami tidak sekadar membangun struktur; kami mengawali setiap langkah dengan memahami ruang secara presisi melalui teknologi pemetaan mutakhir, merencanakannya secara bijak, mendesainnya dengan estetika, mendirikannya dengan kekuatan rekayasa sipil, dan memastikannya selaras dengan alam.
+                        </p>
+                    </div>
+
+                    <!-- Vision Quote -->
+                    <div class="mt-10 border-l-4 border-corporate-teal pl-6 py-2 bg-gray-50/50 rounded-r-lg">
+                        <h4 class="text-xl font-heading font-bold text-corporate-navy mb-2">Merancang Lebih Cerdas, Membangun Lebih Baik</h4>
+                        <p class="text-sm text-gray-600 italic">
+                            "AERO digerakkan oleh kepemimpinan yang berempati dan kedisiplinan strategis. Kami hadir sebagai mitra strategis Anda mewujudkan visi pembangunan yang tak lekang oleh waktu. Bersama AERO, setiap detail diukur, setiap risiko dimitigasi, dan setiap potensi dioptimalkan."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div class="lg:col-span-5 relative fade-in-up delay-200 hidden lg:block">
+                    <div class="absolute inset-0 bg-corporate-teal translate-x-6 translate-y-6 rounded-sm"></div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Engineer di lapangan" class="relative z-10 object-cover h-[500px] w-full rounded-sm shadow-2xl grayscale-[20%]">
+                    
+                    <!-- Stats Badge -->
+                    <div class="absolute -bottom-8 -left-8 bg-corporate-navy text-white p-8 rounded-sm shadow-xl z-20 flex gap-8">
+                        <div>
+                            <h4 class="text-4xl font-heading font-bold text-corporate-teal mb-1">6</h4>
+                            <p class="text-xs font-medium uppercase tracking-widest text-gray-300">Divisi Ahli</p>
+                        </div>
+                        <div class="w-px bg-white/20"></div>
+                        <div>
+                            <h4 class="text-4xl font-heading font-bold text-corporate-teal mb-1">100%</h4>
+                            <p class="text-xs font-medium uppercase tracking-widest text-gray-300">Terintegrasi</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Team & Experience Section -->
+    <section id="tim-pengalaman" class="py-24 bg-gray-50 border-t border-gray-200 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in-up">
+                <h3 class="text-3xl md:text-4xl font-heading font-bold text-corporate-navy mb-4">Our Team & Experience</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm leading-relaxed">
+                    Mengenal lebih dekat para pakar di balik AERO Multi Engineering dan menelusuri jejak rekam portofolio karya terintegrasi kami.
+                </p>
+            </div>
+
+            <!-- Toggle Buttons -->
+            <div class="space-y-6 max-w-xl mx-auto fade-in-up delay-100">
+                <!-- Button Team -->
+                <div id="btn-team" onclick="toggleSection('team')" class="cursor-pointer bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 border border-gray-100 p-8 text-center transition-all duration-300">
+                    <h4 class="text-4xl font-heading font-extrabold text-corporate-navy tracking-wide mb-1">Team</h4>
+                    <p class="text-gray-500 text-sm font-medium">AERO Multi Engineering</p>
+                </div>
+
+                <!-- Button Experience -->
+                <div id="btn-experience" onclick="toggleSection('experience')" class="cursor-pointer bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 border border-gray-100 p-8 text-center transition-all duration-300">
+                    <h4 class="text-4xl font-heading font-extrabold text-corporate-navy tracking-wide mb-1">Experience</h4>
+                    <p class="text-gray-500 text-sm font-medium">AERO Multi Engineering</p>
+                </div>
+            </div>
+
+            <!-- ============================== -->
+            <!-- CONTENT: TEAM (Hidden Default) -->
+            <!-- ============================== -->
+            <div id="content-team" class="hidden mt-20 reveal-content">
+                <div class="text-center mb-12">
+                    <h4 class="text-2xl font-heading font-bold text-corporate-navy mb-2">Struktur Kepemimpinan Divisi</h4>
+                    <div class="w-16 h-1 bg-corporate-teal mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 hover-sibling-container">
+                    <!-- Team Member 1 -->
+                    <div onclick="openTeamModal('Satya Priyatama', 'Head of AERO-Spatial', 'Fokus pada akuisisi data presisi tinggi, survei topografi/batimetri, fotogrametri, dan analisis GIS. Menegaskan otoritas dalam mengelola, mengukur, dan memodelkan dimensi ruang bumi sebagai fondasi mutlak bagi seluruh proyek.', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Satya Priyatama" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy">Satya Priyatama</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO-Spatial</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div onclick="openTeamModal('Ahli PWK', 'Head of AERO-Plan', 'Fokus pada analisis tata guna lahan, master planning, zonasi, dan studi kelayakan wilayah. Berperan strategis sebagai perumus skenario dan perencana kebijakan tata ruang sebelum struktur fisik mulai digambar.', 'https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="PWK" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy leading-tight mb-1">Ahli PWK</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO-Plan</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div onclick="openTeamModal('Ahli Arsitektur', 'Head of AERO-Design', 'Fokus pada estetika, fungsionalitas ruang manusia, ergonomi, dan perancangan visual bangunan/kawasan. Mencerminkan keseimbangan antara nilai seni yang humanis dan inovasi rancang bangun.', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Arsitektur" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy">Ahli Arsitektur</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO-Design</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 4 -->
+                    <div onclick="openTeamModal('Ahli Sipil', 'Head of AERO-Structure', 'Fokus pada perhitungan mekanis, ketahanan material, rekayasa fisik, dan manajemen konstruksi. Memancarkan kesan kokoh, aman, dan sangat teknis yang merupakan inti dari rekayasa sipil.', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sipil" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy">Ahli Sipil</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO-Structure</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 5 -->
+                    <div onclick="openTeamModal('Ahli Lingkungan', 'Head of AERO-Eco', 'Fokus pada kajian dampak lingkungan (AMDAL), mitigasi risiko ekologis, manajemen limbah, dan infrastruktur hijau. Mengkomunikasikan komitmen perusahaan terhadap keberlanjutan dan harmoni alam.', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lingkungan" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy">Ahli Lingkungan</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO-Eco</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 6 -->
+                    <div onclick="openTeamModal('Manajemen Of AERO', 'Head of AERO', 'Divisi Manajemen & Strategi Bisnis bertindak sebagai pusat komando untuk tata kelola internal, manajemen proyek, penyusunan strategi tender, dan pengembangan bisnis berkelanjutan.', 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" class="hover-sibling-item group cursor-pointer bg-white p-6 rounded-sm border border-gray-200 text-center relative">
+                        <div class="w-24 h-24 mx-auto mb-6 overflow-hidden rounded-full ring-4 ring-gray-50 group-hover:ring-corporate-teal/20 transition-all">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Manajemen" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        </div>
+                        <h5 class="text-lg font-heading font-bold text-corporate-navy">Manajemen Of AERO</h5>
+                        <p class="text-corporate-teal font-medium text-[11px] uppercase tracking-widest mb-3">Head of AERO</p>
+                        <div class="text-gray-400 text-xs flex items-center justify-center gap-1 group-hover:text-corporate-teal transition-colors">
+                            Lihat Profil <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- CONTENT: EXPERIENCE (Hidden Default) -->
+            <!-- ===================================== -->
+            <div id="content-experience" class="hidden mt-20 reveal-content">
+                <div class="text-center mb-12">
+                    <h4 class="text-2xl font-heading font-bold text-corporate-navy mb-2">Our Synergy & Expertise</h4>
+                    <div class="w-16 h-1 bg-corporate-teal mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hover-sibling-container">
+                    
+                    <!-- Portfolio Category 1: AERO-Spatial -->
+                    <div onclick="openGalleryModal('spatial', 'AERO-Spatial')" class="hover-sibling-item block bg-white group cursor-pointer border border-gray-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-0 bg-corporate-teal group-hover:h-full transition-all duration-300 z-10"></div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1579820010410-c10411aaaa88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AERO-Spatial" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-corporate-navy/40 group-hover:bg-corporate-navy/10 transition-colors duration-300"></div>
+                            <div class="absolute bottom-4 right-4 bg-corporate-teal text-white p-2 translate-y-12 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-[11px] font-bold text-corporate-teal mb-2 uppercase tracking-widest">Divisi Geomatika</div>
+                            <h4 class="text-xl font-heading font-bold text-corporate-navy mb-3">AERO-Spatial</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Akuisisi data presisi tinggi, survei topografi/batimetri, fotogrametri, dan analisis GIS.</p>
+                            <span class="text-corporate-navy text-xs font-bold flex items-center group-hover:text-corporate-teal mt-auto">Lihat Galeri <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Category 2: AERO-Plan -->
+                    <div onclick="openGalleryModal('plan', 'AERO-Plan')" class="hover-sibling-item block bg-white group cursor-pointer border border-gray-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-0 bg-corporate-teal group-hover:h-full transition-all duration-300 z-10"></div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AERO-Plan" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-corporate-navy/40 group-hover:bg-corporate-navy/10 transition-colors duration-300"></div>
+                            <div class="absolute bottom-4 right-4 bg-corporate-teal text-white p-2 translate-y-12 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-[11px] font-bold text-corporate-teal mb-2 uppercase tracking-widest">Divisi Perencanaan Wilayah & Kota</div>
+                            <h4 class="text-xl font-heading font-bold text-corporate-navy mb-3">AERO-Plan</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Analisis tata guna lahan, master planning, zonasi, dan studi kelayakan wilayah.</p>
+                            <span class="text-corporate-navy text-xs font-bold flex items-center group-hover:text-corporate-teal mt-auto">Lihat Galeri <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Category 3: AERO-Design -->
+                    <div onclick="openGalleryModal('design', 'AERO-Design')" class="hover-sibling-item block bg-white group cursor-pointer border border-gray-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-0 bg-corporate-teal group-hover:h-full transition-all duration-300 z-10"></div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AERO-Design" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-corporate-navy/40 group-hover:bg-corporate-navy/10 transition-colors duration-300"></div>
+                            <div class="absolute bottom-4 right-4 bg-corporate-teal text-white p-2 translate-y-12 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-[11px] font-bold text-corporate-teal mb-2 uppercase tracking-widest">Divisi Arsitektur</div>
+                            <h4 class="text-xl font-heading font-bold text-corporate-navy mb-3">AERO-Design</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Estetika, fungsionalitas ruang manusia, ergonomi, dan perancangan visual bangunan/kawasan.</p>
+                            <span class="text-corporate-navy text-xs font-bold flex items-center group-hover:text-corporate-teal mt-auto">Lihat Galeri <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Category 4: AERO-Structure -->
+                    <div onclick="openGalleryModal('structure', 'AERO-Structure')" class="hover-sibling-item block bg-white group cursor-pointer border border-gray-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-0 bg-corporate-teal group-hover:h-full transition-all duration-300 z-10"></div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541888081622-1d54f5c90b0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AERO-Structure" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-corporate-navy/40 group-hover:bg-corporate-navy/10 transition-colors duration-300"></div>
+                            <div class="absolute bottom-4 right-4 bg-corporate-teal text-white p-2 translate-y-12 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-[11px] font-bold text-corporate-teal mb-2 uppercase tracking-widest">Divisi Teknik Sipil</div>
+                            <h4 class="text-xl font-heading font-bold text-corporate-navy mb-3">AERO-Structure</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">Perhitungan mekanis, ketahanan material, rekayasa fisik, dan manajemen konstruksi.</p>
+                            <span class="text-corporate-navy text-xs font-bold flex items-center group-hover:text-corporate-teal mt-auto">Lihat Galeri <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Category 5: AERO-Eco -->
+                    <div onclick="openGalleryModal('eco', 'AERO-Eco')" class="hover-sibling-item block bg-white group cursor-pointer border border-gray-200 relative overflow-hidden lg:col-span-2">
+                        <div class="absolute top-0 left-0 w-1 h-0 bg-corporate-teal group-hover:h-full transition-all duration-300 z-10"></div>
+                        <div class="flex flex-col md:flex-row h-full">
+                            <div class="relative md:w-1/2 h-56 md:h-auto overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AERO-Eco" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-corporate-navy/40 group-hover:bg-corporate-navy/10 transition-colors duration-300"></div>
+                            </div>
+                            <div class="p-8 md:w-1/2 flex flex-col justify-center relative">
+                                <div class="text-[11px] font-bold text-corporate-teal mb-2 uppercase tracking-widest">Divisi Teknik Lingkungan</div>
+                                <h4 class="text-xl font-heading font-bold text-corporate-navy mb-3">AERO-Eco</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4">Kajian dampak lingkungan (AMDAL), mitigasi risiko ekologis, manajemen limbah, dan infrastruktur hijau.</p>
+                                <div class="mt-auto flex items-center text-corporate-navy text-xs font-bold group-hover:text-corporate-teal">
+                                    Lihat Galeri <i data-lucide="arrow-right" class="w-3 h-3 ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="kontak" class="py-24 bg-white relative fade-in-up border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gray-50 border border-gray-200 rounded-sm shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-5">
+                    
+                    <!-- Contact Info (Left) -->
+                    <div class="lg:col-span-2 bg-corporate-navy text-white p-10 lg:p-12 relative flex flex-col justify-between">
+                        <!-- Technical Pattern -->
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CgkJPGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz4KCTwvc3ZnPg==')]"></div>
+                        
+                        <div class="relative z-10">
+                            <h2 class="text-corporate-teal font-bold tracking-widest uppercase text-xs mb-3">Permintaan Proposal</h2>
+                            <h3 class="text-3xl font-heading font-bold mb-6 text-white">Mari Diskusi Proyek Anda</h3>
+                            <p class="text-gray-400 mb-10 text-sm leading-relaxed">Tim ahli kami siap meninjau kebutuhan teknis Anda dan menyusun solusi komprehensif. Silakan lengkapi form korespondensi teknis di samping.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="mt-1">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-corporate-teal"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Kantor Operasional</p>
+                                        <p class="text-sm font-medium">Jl. Brigjen Katamso 40B,<br>Kel. Kampungdalem, Kec. Kota, Kota Kediri 64126</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <i data-lucide="phone" class="w-5 h-5 text-corporate-teal"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Kontak Langsung</p>
+                                        <p class="text-sm font-medium">+62 812 5967 8274</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div>
+                                        <i data-lucide="mail" class="w-5 h-5 text-corporate-teal"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Surat Elektronik</p>
+                                        <p class="text-sm font-medium">aeromultiengineering@gmail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form (Right) -->
+                    <div class="lg:col-span-3 p-10 lg:p-12">
+                        <form action="https://formsubmit.co/aeromultiengineering@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-6">
+                            <input type="hidden" name="_subject" value="Inquiry Baru Web AERO Multi Engineering">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="nama" class="block text-xs font-bold text-corporate-navy uppercase tracking-wider mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                                    <input type="text" id="nama" name="nama" required class="w-full px-4 py-3 bg-white rounded-sm border border-gray-300 focus:ring-1 focus:ring-corporate-teal focus:border-corporate-teal outline-none transition-all text-sm" placeholder="Nama representatif">
+                                </div>
+                                <div>
+                                    <label for="asal" class="block text-xs font-bold text-corporate-navy uppercase tracking-wider mb-2">Perusahaan/Instansi <span class="text-red-500">*</span></label>
+                                    <input type="text" id="asal" name="asal" required class="w-full px-4 py-3 bg-white rounded-sm border border-gray-300 focus:ring-1 focus:ring-corporate-teal focus:border-corporate-teal outline-none transition-all text-sm" placeholder="Nama badan usaha">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="nomor_hp" class="block text-xs font-bold text-corporate-navy uppercase tracking-wider mb-2">Nomor Telepon / WA <span class="text-red-500">*</span></label>
+                                <input type="tel" id="nomor_hp" name="nomor_hp" required class="w-full px-4 py-3 bg-white rounded-sm border border-gray-300 focus:ring-1 focus:ring-corporate-teal focus:border-corporate-teal outline-none transition-all text-sm" placeholder="Contoh: 0812xxxxxx">
+                            </div>
+
+                            <div>
+                                <label for="maksud" class="block text-xs font-bold text-corporate-navy uppercase tracking-wider mb-2">Deskripsi Kebutuhan Teknis <span class="text-red-500">*</span></label>
+                                <textarea id="maksud" name="maksud" rows="4" required class="w-full px-4 py-3 bg-white rounded-sm border border-gray-300 focus:ring-1 focus:ring-corporate-teal focus:border-corporate-teal outline-none transition-all resize-none text-sm" placeholder="Jelaskan ruang lingkup pekerjaan atau masalah teknis yang ingin diselesaikan..."></textarea>
+                            </div>
+
+                            <div>
+                                <label for="dokumen" class="block text-xs font-bold text-corporate-navy uppercase tracking-wider mb-2">Lampiran Dokumen Tambahan (TOR/RAB/Desain)</label>
+                                <div class="relative border border-dashed border-gray-300 p-4 bg-white rounded-sm text-center hover:bg-gray-50 transition-colors">
+                                    <input type="file" id="dokumen" name="dokumen" accept=".pdf,.doc,.docx,.jpg,.png" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                    <div class="text-gray-500 text-sm flex flex-col items-center gap-2">
+                                        <i data-lucide="upload-cloud" class="w-6 h-6 text-corporate-teal"></i>
+                                        <span>Klik atau seret file ke sini untuk mengunggah</span>
+                                        <span class="text-xs text-gray-400">PDF, DOC, JPG (Max 5MB)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full mt-4 py-4 rounded-sm bg-corporate-teal text-white font-bold text-sm uppercase tracking-widest hover:bg-corporate-navy transition-all flex justify-center items-center gap-3">
+                                Kirim Pertanyaan
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-corporate-navy pt-16 pb-8 border-t-4 border-corporate-teal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <div class="mb-6">
+                        <img src="AERO.png" alt="Logo AERO Multi Engineering" class="h-10 w-auto bg-white p-1 rounded-sm">
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Mitra strategis survei dan rekayasa teknik terintegrasi di Indonesia, berdedikasi terhadap kualitas dan presisi data untuk keberhasilan proyek nasional.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-gray-300 hover:bg-corporate-teal hover:text-white transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-gray-300 hover:bg-corporate-teal hover:text-white transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-sm flex items-center justify-center text-gray-300 hover:bg-corporate-teal hover:text-white transition-colors"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6 tracking-wide">DIVISI LAYANAN</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" onclick="openGalleryModal('spatial', 'AERO-Spatial'); return false;" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> AERO-Spatial</a></li>
+                        <li><a href="#" onclick="openGalleryModal('plan', 'AERO-Plan'); return false;" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> AERO-Plan</a></li>
+                        <li><a href="#" onclick="openGalleryModal('design', 'AERO-Design'); return false;" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> AERO-Design</a></li>
+                        <li><a href="#" onclick="openGalleryModal('structure', 'AERO-Structure'); return false;" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> AERO-Structure</a></li>
+                        <li><a href="#" onclick="openGalleryModal('eco', 'AERO-Eco'); return false;" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> AERO-Eco</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6 tracking-wide">KORPORAT</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#tentang" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Profil Perusahaan</a></li>
+                        <li><a href="#tim-pengalaman" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Tim & Pengalaman</a></li>
+                        <li><a href="#" class="hover:text-corporate-teal transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Karir</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-heading font-bold mb-6 tracking-wide">INFORMASI KONTAK</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-corporate-teal shrink-0 mt-1"></i>
+                            <span>Jl. Brigjen Katamso 40B, Kel. Kampungdalem, Kec. Kota, Kota Kediri 64126</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-corporate-teal shrink-0"></i>
+                            <span>+62 812 5967 8274</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-corporate-teal shrink-0"></i>
+                            <span>aeromultiengineering@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-xs">© 2026 AERO Multi Engineering. All rights reserved.</p>
+                <div class="flex gap-6 text-xs text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white transition-colors">Syarat Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================= -->
+    <!-- MODAL 1: TEAM MEMBER    -->
+    <!-- ======================= -->
+    <div id="team-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-corporate-navy/80 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl overflow-hidden relative flex flex-col md:flex-row animate-[revealModal_0.3s_ease-out]">
+            <button onclick="closeTeamModal()" class="absolute top-4 right-4 text-gray-400 hover:text-corporate-navy z-10 bg-white/50 backdrop-blur-md rounded-full p-1 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="md:w-2/5 bg-gray-100">
+                <img id="modal-img" src="" alt="Team Member" class="w-full h-full object-cover min-h-[300px]">
+            </div>
+            <div class="p-8 md:p-10 md:w-3/5 flex flex-col justify-center bg-white">
+                <p id="modal-role" class="text-corporate-teal font-bold tracking-widest uppercase text-xs mb-2"></p>
+                <h4 id="modal-name" class="text-3xl font-heading font-bold text-corporate-navy mb-4"></h4>
+                <div class="w-12 h-1 bg-corporate-teal mb-6"></div>
+                <p id="modal-desc" class="text-gray-600 text-sm leading-relaxed mb-6"></p>
+                <div class="mt-auto flex gap-3">
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-corporate-teal hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-corporate-teal hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= -->
+    <!-- MODAL 2: GALLERY GRID   -->
+    <!-- ======================= -->
+    <div id="gallery-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center bg-corporate-navy/95 backdrop-blur-md p-4 transition-opacity">
+        <div class="bg-gray-50 rounded-xl shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden relative animate-reveal">
+            
+            <!-- Gallery Header -->
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-white shrink-0 shadow-sm z-10">
+                <div>
+                    <p class="text-corporate-teal font-bold tracking-widest uppercase text-[10px] mb-1">Eksplorasi Portofolio</p>
+                    <h3 id="gallery-title" class="text-2xl font-heading font-bold text-corporate-navy">AERO-Spatial</h3>
+                </div>
+                <button onclick="closeGalleryModal()" class="text-gray-400 hover:text-white hover:bg-corporate-navy transition-colors bg-gray-100 p-2 rounded-full shadow-sm">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Gallery Masonry Content -->
+            <div class="p-6 overflow-y-auto flex-grow custom-scrollbar">
+                <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
+                    <!-- Populated by Javascript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================== -->
+    <!-- MODAL 3: PROJECT DETAIL     -->
+    <!-- =========================== -->
+    <div id="project-detail-modal" class="fixed inset-0 z-[120] hidden flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-5xl overflow-hidden relative flex flex-col md:flex-row animate-[revealModal_0.3s_ease-out] max-h-[90vh]">
+            
+            <!-- Close Button -->
+            <button onclick="closeProjectDetailModal()" class="absolute top-4 right-4 text-white hover:text-white z-20 bg-black/40 hover:bg-corporate-teal backdrop-blur-md rounded-full p-2 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <!-- Project Image (Desktop Carousel) -->
+            <div class="md:w-1/2 bg-gray-900 relative hidden md:block overflow-hidden group">
+                <div id="desktop-carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+                    <!-- Images injected here -->
+                </div>
+                <button onclick="changeSlide(-1)" class="nav-btn absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-corporate-teal text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all z-10">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button onclick="changeSlide(1)" class="nav-btn absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-corporate-teal text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all z-10">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+                <div id="desktop-dots" class="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10">
+                    <!-- Dots injected here -->
+                </div>
+            </div>
+            
+            <!-- Project Content (Scrollable) -->
+            <div class="p-8 md:p-10 w-full md:w-1/2 flex flex-col bg-white overflow-y-auto custom-scrollbar max-h-[90vh]">
+                
+                <!-- Image for mobile only (Carousel) -->
+                <div class="md:hidden h-56 w-full mb-6 rounded-lg overflow-hidden shrink-0 relative group">
+                    <div id="mobile-carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+                        <!-- Images injected here -->
+                    </div>
+                    <button onclick="changeSlide(-1)" class="nav-btn absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-corporate-teal text-white p-1 rounded-full z-10">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="changeSlide(1)" class="nav-btn absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-corporate-teal text-white p-1 rounded-full z-10">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                    <div id="mobile-dots" class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
+                        <!-- Dots injected here -->
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-4 shrink-0">
+                    <span id="detail-year" class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-bold font-heading">2024</span>
+                    <span id="detail-client" class="px-3 py-1 bg-corporate-light text-corporate-teal rounded-full text-xs font-bold">Klien</span>
+                </div>
+                
+                <h4 id="detail-title" class="text-2xl md:text-3xl font-heading font-bold text-corporate-navy mb-4 leading-tight shrink-0">Nama Proyek</h4>
+                <div class="w-12 h-1 bg-corporate-teal mb-6 shrink-0"></div>
+                
+                <p id="detail-desc" class="text-gray-600 text-sm leading-relaxed text-justify mb-8 shrink-0"></p>
+
+                <!-- Technical Highlights Section -->
+                <div id="detail-highlights" class="bg-gray-50 rounded-lg p-5 border border-gray-100 mb-8 shrink-0 hidden">
+                    <h5 class="text-sm font-bold text-corporate-navy uppercase tracking-widest mb-5 flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-corporate-teal"></i> Sorotan Teknis
+                    </h5>
+                    <ul class="space-y-4 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-corporate-teal mt-2 shrink-0"></div>
+                            <div><strong class="text-gray-800">Instrumen Utama:</strong> <span id="detail-instrument"></span></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-corporate-teal mt-2 shrink-0"></div>
+                            <div><strong class="text-gray-800">Metodologi:</strong> <span id="detail-methodology"></span></div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-corporate-teal mt-2 shrink-0"></div>
+                            <div class="w-full">
+                                <strong class="text-gray-800">Output Utama:</strong>
+                                <ul id="detail-outputs" class="list-disc list-inside ml-2 mt-2 space-y-1.5 text-gray-600">
+                                    <!-- Injected by JS -->
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-auto pt-6 border-t border-gray-100 shrink-0">
+                    <p class="text-xs text-gray-400 mb-3 uppercase tracking-widest font-bold">Butuh Layanan Serupa?</p>
+                    <button onclick="closeAllModalsAndContact()" class="w-full py-3.5 bg-corporate-navy hover:bg-corporate-teal text-white text-sm font-bold uppercase tracking-wider rounded-sm transition-colors flex justify-center items-center gap-2">
+                        Hubungi Kami <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT BLOK 1: DATA PORTOFOLIO -->
+    <!-- UNTUK PENGGUNAAN LOKAL DI KOMPUTER ANDA: -->
+    <!-- 1. Pindahkan seluruh isi di dalam tag <script> di bawah ini ke file baru bernama "data.js" -->
+    <!-- 2. Hapus tanda komentar (//) pada baris pemanggilan file eksternal di bawah ini: -->
+    <!-- <script src="data.js"></script> -->
+    <script id="portfolio-data-script">
+        // Perhatikan bahwa "img" telah diubah menjadi "images" (berupa array gambar)
+        const portfolioData = {
+            'spatial': [
+                { 
+                    title: 'Pemetaan Topografi Lahan Industri 500Ha', 
+                    images: [
+                        'https://images.unsplash.com/photo-1579820010410-c10411aaaa88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Survei dan pemetaan topografi skala besar menggunakan teknologi UAV Photogrammetry dan GNSS RTK untuk kawasan industri baru di Jawa Tengah.', 
+                    year: '2024', 
+                    client: 'PT Kawasan Industri Terpadu',
+                    highlights: {
+                        instrument: 'High-Precision Total Station & UAV Fixed Wing (Akuisisi data posisi dengan akurasi tinggi).',
+                        methodology: 'Survei Terestris Detil & UAV Photogrammetry Mapping.',
+                        outputs: [
+                            'Peta Situasi 2D Area Kawasan (Skala Detail).',
+                            'Digital Elevation Model (DEM) & Garis Kontur.',
+                            'Laporan Teknis Survei Pemetaan & Topografi.'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Survei Batimetri Pelabuhan Tanjung Perak', 
+                    images: [
+                        'https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1473220464501-c8ef1bc4e2cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Pemetaan kedalaman dasar laut (batimetri) menggunakan Single Beam Echo Sounder (SBES) untuk mendukung pengerukan kolam pelabuhan.', 
+                    year: '2023', 
+                    client: 'PT Pelindo',
+                    highlights: {
+                        instrument: 'Single Beam Echo Sounder (SBES) & GNSS Marin.',
+                        methodology: 'Survei Hidrografi & Pemeruman Dasar Laut.',
+                        outputs: [
+                            'Peta Batimetri Kedalaman Laut (Format CAD & GIS).',
+                            'Profil Melintang Dasar Kolam Pelabuhan.',
+                            'Perhitungan Volume Rencana Pengerukan (Dredging).'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Pemetaan Jalur Transmisi SUTET 500kV', 
+                    images: [
+                        'https://images.unsplash.com/photo-1558449028-b53a39d100fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Akuisisi data profil memanjang dan melintang jalur transmisi listrik sepanjang 120km menggunakan LiDAR udara.', 
+                    year: '2023', 
+                    client: 'PT PLN (Persero)',
+                    highlights: {
+                        instrument: 'Airborne LiDAR Sensor & High-End GNSS Receiver.',
+                        methodology: 'Survei Lidar Udara (Airborne Laser Scanning).',
+                        outputs: [
+                            'Point Cloud 3D Terrain & Klasifikasi Tutupan Lahan.',
+                            'Profil Memanjang (Long Section) Rencana Jalur SUTET.',
+                            'Identifikasi Clearance & Obstacle Jalur Transmisi.'
+                        ]
+                    }
+                }
+            ],
+            'plan': [
+                { 
+                    title: 'Masterplan Kawasan Kota Mandiri Cerdas', 
+                    images: [
+                        'https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Penyusunan konsep makro tata ruang untuk kota mandiri seluas 2000 Ha dengan pendekatan Smart City dan Transit Oriented Development (TOD).', 
+                    year: '2024', 
+                    client: 'Ciputra Development',
+                    highlights: {
+                        instrument: 'Perangkat Lunak SIG (ArcGIS/QGIS) & Perangkat Analisis Spasial.',
+                        methodology: 'Analisis Kesesuaian Lahan, Kajian TOD & FGD Pemangku Kepentingan.',
+                        outputs: [
+                            'Buku Rencana Induk (Masterplan) Kawasan Terpadu.',
+                            'Peta Rencana Pola Ruang & Jaringan Infrastruktur 2D/3D.',
+                            'Panduan Rancang Kota (Urban Design Guidelines).'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Rencana Detail Tata Ruang (RDTR) Kabupaten X', 
+                    images: [
+                        'https://images.unsplash.com/photo-1449844908441-8829872d2607?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Penyusunan peta zonasi dan regulasi tata bangunan kawasan perkotaan untuk mendukung iklim investasi daerah.', 
+                    year: '2023', 
+                    client: 'BAPPEDA',
+                    highlights: {
+                        instrument: 'Database Geospasial Nasional & Piranti Lunak Perencanaan.',
+                        methodology: 'Kajian Kebijakan Spasial & Pemetaan Partisipatif.',
+                        outputs: [
+                            'Album Peta RDTR Skala 1:5.000 bersertifikasi BIG.',
+                            'Naskah Akademik Peraturan Zonasi (PZ).',
+                            'Integrasi Data Spasial ke dalam sistem OSS.'
+                        ]
+                    }
+                }
+            ],
+            'design': [
+                { 
+                    title: 'Desain Arsitektur Pusat Bisnis Sudirman', 
+                    images: [
+                        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Perancangan fasad dan interior menara perkantoran 40 lantai dengan konsep arsitektur hijau (Green Building).', 
+                    year: '2025', 
+                    client: 'Grup Properti Nasional',
+                    highlights: {
+                        instrument: 'Building Information Modeling (BIM) Software (Autodesk Revit).',
+                        methodology: 'Parametric Design & Simulasi Pencahayaan Energi.',
+                        outputs: [
+                            'Detail Engineering Design (DED) Arsitektural.',
+                            'Pemodelan 3D Eksterior & Interior Render Fotorealistik.',
+                            'Spesifikasi Material Ramah Lingkungan (Green Spec).'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Rancang Bangun Rumah Sakit Internasional', 
+                    images: [
+                        'https://images.unsplash.com/photo-1538136113840-7e44e2b0fc38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Desain arsitektur fasilitas kesehatan yang memenuhi standar akreditasi internasional JCI, mengutamakan alur medis yang efisien.', 
+                    year: '2023', 
+                    client: 'Yayasan Kesehatan',
+                    highlights: {
+                        instrument: 'Software CAD, BIM, & Aplikasi Simulasi Alur Ruang Medis.',
+                        methodology: 'Evidence-Based Design (EBD) & Evaluasi Standar JCI.',
+                        outputs: [
+                            'Layout Zonasi Infeksius & Non-Infeksius.',
+                            'Gambar Kerja DED Arsitektur Rumah Sakit.',
+                            'Laporan Konsep Fungsional & Estetika Medis.'
+                        ]
+                    }
+                }
+            ],
+            'structure': [
+                { 
+                    title: 'Manajemen Konstruksi Tol Layang', 
+                    images: [
+                        'https://images.unsplash.com/photo-1541888081622-1d54f5c90b0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Pengawasan pelaksanaan konstruksi jalan tol layang sepanjang 20km, memastikan kepatuhan terhadap spesifikasi teknis dan jadwal.', 
+                    year: '2024', 
+                    client: 'Jasa Marga',
+                    highlights: {
+                        instrument: 'Perangkat Uji Mutu Beton, Theodolite & Software Manajemen Proyek.',
+                        methodology: 'Quality Assurance / Quality Control (QA/QC) Terintegrasi.',
+                        outputs: [
+                            'Laporan Kemajuan Proyek (Kurva S) & Pengawasan Berkala.',
+                            'Dokumen As-Built Drawing Pasca Konstruksi.',
+                            'Sertifikat Serah Terima & Kelayakan Operasional.'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Audit Forensik Bangunan Gedung Tua', 
+                    images: [
+                        'https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Pemeriksaan integritas struktural menggunakan Non-Destructive Testing (NDT) untuk menilai kelayakan pakai gedung berusia 50 tahun.', 
+                    year: '2022', 
+                    client: 'Dinas Cipta Karya',
+                    highlights: {
+                        instrument: 'Hammer Test, UPV, Rebar Scanner (NDT Equipment).',
+                        methodology: 'Pengujian Non-Destruktif & Pemodelan Analisis Struktur Ulang.',
+                        outputs: [
+                            'Laporan Audit Kehandalan Struktur Bangunan.',
+                            'Rekomendasi Metode Perkuatan (Retrofitting).',
+                            'Laporan Teknis untuk Pengajuan Sertifikat Laik Fungsi (SLF).'
+                        ]
+                    }
+                }
+            ],
+            'eco': [
+                { 
+                    title: 'Penyusunan Dokumen AMDAL Kawasan Industri', 
+                    images: [
+                        'https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Kajian komprehensif Dampak Penting Hipotetik (DPH) pembangunan kawasan industri petrokimia terhadap rona lingkungan hidup awal.', 
+                    year: '2024', 
+                    client: 'Kawasan Industri Terpadu',
+                    highlights: {
+                        instrument: 'Peralatan Sampling Air, Udara, Tanah & Perangkat Analisis Laboratorium.',
+                        methodology: 'Kajian Analisis Dampak Lingkungan Berbasis Matriks Leopold.',
+                        outputs: [
+                            'Dokumen Kerangka Acuan (KA), ANDAL, RKL & RPL.',
+                            'Peta Rona Lingkungan & Titik Pemantauan Spasial.',
+                            'Persetujuan Kelayakan Lingkungan Hidup (SKKL).'
+                        ]
+                    }
+                },
+                { 
+                    title: 'Desain Instalasi Pengolahan Air Limbah (IPAL)', 
+                    images: [
+                        'https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ], 
+                    desc: 'Rekayasa sistem pengolahan limbah cair rumah sakit berkapasitas 500 m3/hari agar memenuhi baku mutu baku buangan.', 
+                    year: '2023', 
+                    client: 'RSUD Provinsi',
+                    highlights: {
+                        instrument: 'Sensor Parameter Kualitas Air Real-time & CAD Software.',
+                        methodology: 'Kajian Neraca Massa Limbah & Desain Sistem Bio-Filtrasi.',
+                        outputs: [
+                            'Detail Engineering Design (DED) Sistem IPAL.',
+                            'Standard Operating Procedure (SOP) Operasional & Pemeliharaan.',
+                            'Dokumen Spesifikasi Teknis Pemipaan & Pompa.'
+                        ]
+                    }
+                }
+            ]
+        };
+    </script>
+    <!-- AKHIR BLOK DATA PORTOFOLIO -->
+
+    <!-- SCRIPT BLOK 2: LOGIKA WEBSITE -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Toggle Team & Experience Sections
+        function toggleSection(sectionId) {
+            const teamContent = document.getElementById('content-team');
+            const expContent = document.getElementById('content-experience');
+            const btnTeam = document.getElementById('btn-team');
+            const btnExp = document.getElementById('btn-experience');
+
+            if (sectionId === 'team') {
+                teamContent.classList.remove('hidden');
+                expContent.classList.add('hidden');
+                btnTeam.classList.add('ring-2', 'ring-corporate-teal');
+                btnExp.classList.remove('ring-2', 'ring-corporate-teal');
+                setTimeout(() => { teamContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+            } else if (sectionId === 'experience') {
+                expContent.classList.remove('hidden');
+                teamContent.classList.add('hidden');
+                btnExp.classList.add('ring-2', 'ring-corporate-teal');
+                btnTeam.classList.remove('ring-2', 'ring-corporate-teal');
+                setTimeout(() => { expContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+            }
+        }
+
+        // ==========================================
+        // MODAL LOGIC (Team & Gallery)
+        // ==========================================
+
+        function openTeamModal(name, role, desc, imgSrc) {
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-role').innerText = role;
+            document.getElementById('modal-desc').innerHTML = desc;
+            document.getElementById('modal-img').src = imgSrc;
+            
+            document.getElementById('team-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeTeamModal() {
+            document.getElementById('team-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Buka Modal Galeri (Masonry)
+        function openGalleryModal(divKey, divName) {
+            const galleryTitle = document.getElementById('gallery-title');
+            const galleryGrid = document.getElementById('gallery-grid');
+
+            galleryTitle.innerText = divName;
+            galleryGrid.innerHTML = ''; // Kosongkan grid lama
+
+            // Mengambil data dari variabel portfolioData
+            const items = portfolioData[divKey] || [];
+
+            items.forEach((item, index) => {
+                // Menampilkan gambar pertama sebagai thumbnail di Masonry Grid
+                const thumbnail = item.images[0];
+                const html = `
+                    <div onclick="openProjectDetailModal('${divKey}', ${index})" class="break-inside-avoid mb-6 cursor-pointer group relative rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-200 bg-white">
+                        <img src="${thumbnail}" alt="${item.title}" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-corporate-navy/90 via-corporate-navy/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                            <p class="text-corporate-teal font-bold tracking-widest text-[10px] uppercase mb-1">${item.year}</p>
+                            <h5 class="text-white font-bold text-sm md:text-base leading-tight font-heading">${item.title}</h5>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.innerHTML += html;
+            });
+
+            document.getElementById('gallery-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('gallery-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Variabel untuk menyimpan state carousel (slider)
+        let currentSlide = 0;
+        let totalSlides = 0;
+
+        // Buka Modal Detail Proyek (Di atas Galeri) dengan Slider Gambar
+        function openProjectDetailModal(divKey, index) {
+            const item = portfolioData[divKey][index];
+            document.getElementById('detail-title').innerText = item.title;
+            document.getElementById('detail-client').innerText = item.client;
+            document.getElementById('detail-year').innerText = item.year;
+            document.getElementById('detail-desc').innerText = item.desc;
+            
+            // Build the Image Carousel
+            buildCarousel(item.images);
+
+            // Handle Technical Highlights (Sorotan Teknis)
+            const highlightSection = document.getElementById('detail-highlights');
+            if (item.highlights) {
+                highlightSection.classList.remove('hidden');
+                document.getElementById('detail-instrument').innerText = item.highlights.instrument;
+                document.getElementById('detail-methodology').innerText = item.highlights.methodology;
+
+                const outputsList = document.getElementById('detail-outputs');
+                outputsList.innerHTML = '';
+                item.highlights.outputs.forEach(output => {
+                    outputsList.innerHTML += `<li>${output}</li>`;
+                });
+            } else {
+                highlightSection.classList.add('hidden');
+            }
+
+            document.getElementById('project-detail-modal').classList.remove('hidden');
+            document.querySelector('#project-detail-modal .overflow-y-auto').scrollTop = 0;
+        }
+
+        // ==========================================
+        // CAROUSEL / SLIDER LOGIC
+        // ==========================================
+        function buildCarousel(images) {
+            currentSlide = 0;
+            totalSlides = images.length;
+            
+            const desktopTrack = document.getElementById('desktop-carousel-track');
+            const mobileTrack = document.getElementById('mobile-carousel-track');
+            const desktopDots = document.getElementById('desktop-dots');
+            const mobileDots = document.getElementById('mobile-dots');
+            
+            let trackHTML = '';
+            let dotsHTML = '';
+            
+            images.forEach((img, i) => {
+                trackHTML += `<img src="${img}" class="w-full h-full object-cover shrink-0">`;
+                // Buat dot indicator
+                dotsHTML += `<button onclick="goToSlide(${i})" class="carousel-dot-${i} h-2.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-corporate-teal w-6' : 'bg-white/50 w-2.5'}"></button>`;
+            });
+            
+            desktopTrack.innerHTML = trackHTML;
+            mobileTrack.innerHTML = trackHTML;
+            desktopDots.innerHTML = dotsHTML;
+            mobileDots.innerHTML = dotsHTML;
+            
+            updateSlidePosition();
+            
+            // Sembunyikan tombol navigasi jika gambarnya hanya 1
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.style.display = totalSlides > 1 ? 'block' : 'none';
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            updateSlidePosition();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlidePosition();
+        }
+
+        function updateSlidePosition() {
+            const offset = -(currentSlide * 100);
+            document.getElementById('desktop-carousel-track').style.transform = `translateX(${offset}%)`;
+            document.getElementById('mobile-carousel-track').style.transform = `translateX(${offset}%)`;
+            
+            updateDotsUI('desktop-dots');
+            updateDotsUI('mobile-dots');
+        }
+
+        function updateDotsUI(containerId) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            const dots = container.querySelectorAll('button');
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.className = `carousel-dot-${i} w-6 h-2.5 rounded-full bg-corporate-teal transition-all duration-300`;
+                } else {
+                    dot.className = `carousel-dot-${i} w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all duration-300`;
+                }
+            });
+        }
+
+        // Penanganan sentuhan untuk geser (Swipe) di Mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function handleTouchStart(e) { touchStartX = e.changedTouches[0].screenX; }
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }
+        function handleSwipe() {
+            if (totalSlides <= 1) return;
+            if (touchEndX < touchStartX - 30) changeSlide(1); // Swipe kiri
+            if (touchEndX > touchStartX + 30) changeSlide(-1); // Swipe kanan
+        }
+
+        document.getElementById('mobile-carousel-track').addEventListener('touchstart', handleTouchStart, false);
+        document.getElementById('mobile-carousel-track').addEventListener('touchend', handleTouchEnd, false);
+        document.getElementById('desktop-carousel-track').addEventListener('touchstart', handleTouchStart, false);
+        document.getElementById('desktop-carousel-track').addEventListener('touchend', handleTouchEnd, false);
+
+        // ==========================================
+
+        function closeProjectDetailModal() {
+            document.getElementById('project-detail-modal').classList.add('hidden');
+        }
+
+        function closeAllModalsAndContact() {
+            document.getElementById('project-detail-modal').classList.add('hidden');
+            document.getElementById('gallery-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            window.location.href = "#kontak";
+        }
+
+        // Close modals when clicking background overlay
+        document.getElementById('team-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeTeamModal();
+        });
+        document.getElementById('gallery-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeGalleryModal();
+        });
+        document.getElementById('project-detail-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProjectDetailModal();
+        });
+    </script>
+</body>
+</html>
